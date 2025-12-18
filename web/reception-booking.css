@@ -1,0 +1,111 @@
+/* * Ajout des variables de 'client.css' qui n'existent pas 
+ * dans 'master.css' pour recréer le look des cartes.
+ */
+:root {
+    /* Styles de boîte de client.css */
+    --card-border-radius: 12px;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.04);
+    
+    /* Couleurs de statut de client.css */
+    --status-confirmed-bg: #E3FCEC;
+    --status-confirmed-text: #1E864C;
+    
+    /* Couleur du bouton de client.css */
+    --color-dark-blue: #1C3879;
+}
+
+/* * Styles pour la section des chambres disponibles
+ * (Basé sur client.css)
+ */
+
+.reservations-section h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    /* Utilise la variable de couleur principale de master.css */
+    color: var(--color-text); 
+    margin-bottom: 24px;
+}
+
+.reservations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* * Style de la carte de réservation
+ * (Imite client.css)
+ */
+.reservation-card {
+    /* Utilise les variables de master.css */
+    background-color: var(--color-white); 
+    border: 1px solid var(--color-border);
+    /* Utilise les nouvelles variables de :root */
+    border-radius: var(--card-border-radius); 
+    padding: 24px;
+    box-shadow: var(--shadow-light); 
+}
+
+.reservation-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.reservation-card .card-header h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding-right: 16px;
+    margin: 0;
+}
+
+/* * Styles pour les badges de statut
+ * (Surcharge master.css pour correspondre à client.css)
+ */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-badge.status-confirmed {
+    /* Utilise les nouvelles variables de statut */
+    background-color: var(--status-confirmed-bg); 
+    color: var(--status-confirmed-text); 
+}
+
+/* Styles pour le contenu de la carte */
+.reservation-card .room_number {
+    font-size: 1rem;
+    color: var(--color-text-light); /* Variable de master.css */
+    margin-bottom: 16px;
+}
+
+.reservation-card .date {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-light); /* Variable de master.css */
+    font-size: 0.9rem;
+}
+
+/* * Styles pour le bouton "Book Now"
+ * (Surcharge .btn-secondary de master.css UNIQUEMENT dans la carte)
+ */
+.reservation-card .btn-secondary {
+    /* Utilise la nouvelle variable de :root */
+/*    background-color: var(--color-dark-blue); 
+    color: var(--color-white);  Variable de master.css */
+    background-color:#4a43e4;
+    color:#fff;
+    width: 100%;
+    margin-top: 16px;
+    justify-content: center; /*li deja erite de flex nan master.css*/
+}
+
+.reservation-card .btn-secondary:hover {
+    background-color: #162c5f; /* Couleur hover de client.css */
+}

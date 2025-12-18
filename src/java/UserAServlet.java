@@ -1,0 +1,224 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author AQUARIAN
+ */
+
+import db.Database;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+// Ce servlet gère les opérations sur UN SEUL utilisateur
+@WebServlet("/user")
+public class UserAServlet extends HttpServlet {
+
+    /*
+      GET : Récupère les informations d'un seul utilisateur pour le formulaire d'édition.
+     */
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        PrintWriter out = response.getWriter();
+        
+        HttpSession session = request.getSession(false);
+        
+        if (session == null) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print("{\"error\":\"User not authenticated.\"}");
+            return;
+        }
+        
+        String userType = (String) session.getAttribute("userType");
+        String role = (String) session.getAttribute("role");
+
+        // Si l'utilisateur n'est NI Admin, NI RH, on bloque l'accès.
+        if (!"Admin".equals(userType) && !"Receptionist".equals(role)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print("{\"error\":\"User not authorized for this resource.\"}");
+            return;
+        }
+        
+        String id = request.getParameter("id");
+        if (id == null) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().print("{\"error\":\"Missing user ID\"}");
+            return;
+        }
+
+        String sql = "SELECT user_id, username, type_user, last_name, first_name, email " +
+                     "FROM users WHERE user_id = ?";
+       
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, Integer.parseInt(id));
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                StringBuilder json = new StringBuilder("{");
+                json.append("\"user_id\":").append(rs.getInt("user_id")).append(",");
+                json.append("\"username\":\"").append(jsonEscape(rs.getString("username"))).append("\",");
+                json.append("\"role\":\"").append(jsonEscape(rs.getString("type_user"))).append("\",");
+                json.append("\"last_name\":\"").append(jsonEscape(rs.getString("last_name"))).append("\",");
+                json.append("\"first_name\":\"").append(jsonEscape(rs.getString("first_name"))).append("\",");
+                json.append("\"email\":\"").append(jsonEscape(rs.getString("email"))).append("\"");
+                json.append("}");
+                out.print(json.toString());
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().print("{\"error\":\"User not found\"}");
+            }
+
+        } catch (SQLException e) {
+            handleSQLException(response, e);
+        }
+    }
+
+    /*
+     * POST : Met à jour les informations d'un utilisateur.
+     */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        PrintWriter out = response.getWriter();
+        
+        HttpSession session = request.getSession(false);
+        
+        if (session == null) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print("{\"error\":\"User not authenticated.\"}");
+            return;
+        }
+        
+        String userType = (String) session.getAttribute("userType");
+
+        // Si l'utilisateur n'est pas Admin, on bloque l'accès.
+        if (!"Admin".equals(userType)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print("{\"error\":\"User not authorized for this resource.\"}");
+            return;
+        }
+        
+        // Récupération des données du formulaire
+        int id = Integer.parseInt(request.getParameter("id"));
+        String firstName = request.getParameter("first_name");
+        String lastName = request.getParameter("last_name");
+        String email = request.getParameter("email");
+        String role = request.getParameter("role"); // Vient de type_user
+
+        String sql = "UPDATE users SET first_name = ?, last_name = ?, email = ?, " +
+                     "type_user = ? WHERE user_id = ?";
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, firstName);
+            stmt.setString(2, lastName);
+            stmt.setString(3, email);
+            stmt.setString(4, role);
+            stmt.setInt(5, id);
+            
+            int rowsAffected = stmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                response.getWriter().print("{\"message\":\"User updated successfully\"}");
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().print("{\"error\":\"User not found or no changes made\"}");
+            }
+
+        } catch (SQLException e) {
+            handleSQLException(response, e);
+        }
+    }
+
+    /*
+     * DELETE : Supprime un utilisateur.
+     */
+    @Override
+    protected void doDelete(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        PrintWriter out = response.getWriter();
+        
+        HttpSession session = request.getSession(false);
+        
+        if (session == null) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print("{\"error\":\"User not authenticated.\"}");
+            return;
+        }
+        
+        String userType = (String) session.getAttribute("userType");
+
+        // Si l'utilisateur n'est pas Admin on bloque l'accès.
+        if (!"Admin".equals(userType)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print("{\"error\":\"User not authorized for this resource.\"}");
+            return;
+        }
+        
+        String idParam = request.getParameter("id");
+        if (idParam == null) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().print("{\"error\":\"Missing user ID\"}");
+            return;
+        }
+        
+        int id = Integer.parseInt(idParam);
+        String deleteSql = "DELETE FROM users WHERE user_id = ?";
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement deleteStmt = conn.prepareStatement(deleteSql)) {
+
+            deleteStmt.setInt(1, id);
+            int rowsAffected = deleteStmt.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                response.getWriter().print("{\"message\":\"User deleted successfully\"}");
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().print("{\"message\":\"User not found\"}");
+            }
+
+        } catch (SQLException e) {
+            handleSQLException(response, e);
+        }
+    }
+    
+    // --- Méthodes utilitaires ---
+    
+    private void handleSQLException(HttpServletResponse response, SQLException e) throws IOException {
+        e.printStackTrace();
+        response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+        response.getWriter().print("{\"error\":\"Database error: " + e.getMessage() + "\"}");
+    }
+
+    private String jsonEscape(String str) {
+        if (str == null) return "";
+        return str.replace("\"", "\\\"");
+    }
+}

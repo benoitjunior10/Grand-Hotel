@@ -1,0 +1,7 @@
+/build/
+/dist/
+/test
+**/db.properties
+**/google_oauth.properties
+**/gemini.properties
+**/moncash.properties

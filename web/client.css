@@ -1,0 +1,591 @@
+/* ------------------------------- */
+/* Configuration Globale & Reset   */
+/* ------------------------------- */
+
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+:root {
+    --font-family: 'Poppins', sans-serif;
+    
+    /* Palette de couleurs */
+    --color-dark-blue: #1C3879;
+    --color-light-grey-bg: #F4F7FC;
+    --color-active-nav-bg: #E6EBF5;
+    --color-primary-yellow: #E9C46A;
+    --color-link-yellow: #B98D4B;
+    --color-white: #FFFFFF;
+    
+    --text-dark: #2F3E46;
+    --text-light: #6C757D;
+    --border-color: #EAECF0;
+    
+    /* Couleurs des statuts */
+    --status-confirmed-bg: #E3FCEC;
+    --status-confirmed-text: #1E864C;
+    --status-pending-bg: #FEF3E2;
+    --status-pending-text: #D97706;
+    --status-completed-bg: #EBF5FF;
+    --status-completed-text: #2563EB;
+    --status-cancelled-bg: #FEE2E2;
+    --status-cancelled-text: #DC2626;
+
+    /* Styles de boîte */
+    --border-radius: 8px;
+    --card-border-radius: 12px;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-light-grey-bg);
+    display: flex;
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+/* ------------------------------- */
+/* Barre Latérale (Sidebar)        */
+/* ------------------------------- */
+
+.sidebar {
+    flex: 0 0 260px;
+    background-color: var(--color-white);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    border-right: 1px solid var(--border-color);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.user-profile img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 16px;
+    object-fit: cover;
+}
+
+.user-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.user-details p {
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
+
+.main-nav ul {
+    list-style: none;
+}
+
+.main-nav li {
+    margin-bottom: 12px;
+}
+
+.main-nav a {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+}
+
+.main-nav a .material-icons {
+    margin-right: 16px;
+    font-size: 24px;
+}
+
+.main-nav a:hover {
+    background-color: var(--color-active-nav-bg);
+    color: var(--color-dark-blue);
+}
+
+.main-nav a.active {
+    background-color: var(--color-light-grey-bg);
+    color: var(--color-dark-blue);
+    font-weight: 600;
+}
+
+.logout-btn {
+    background-color: var(--color-dark-blue);
+    color: var(--color-white);
+    text-align: center;
+    padding: 14px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #162c5f;
+}
+
+/* ------------------------------- */
+/* Contenu Principal (Main)        */
+/* ------------------------------- */
+
+.main-content {
+    flex: 1;
+    padding: 40px 48px;
+    background-color: #F9FAFB;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.header-title {
+    flex: 1; /* Permet au titre de prendre la place */
+}
+
+.header-title h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.header-title p {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+/* ------------------------------- */
+/* Boutons & Badges                */
+/* ------------------------------- */
+
+.btn {
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-primary-yellow);
+    color: var(--text-dark);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-primary .material-icons {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.btn-secondary {
+    background-color: var(--color-dark-blue);
+    color: var(--color-white);
+    width: 100%;
+    margin-top: 16px;
+}
+
+.btn-secondary:hover {
+    background-color: #162c5f;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-confirmed {
+    background-color: var(--status-confirmed-bg);
+    color: var(--status-confirmed-text);
+}
+.status-pending {
+    background-color: var(--status-pending-bg);
+    color: var(--status-pending-text);
+}
+.status-completed {
+    background-color: var(--status-completed-bg);
+    color: var(--status-completed-text);
+}
+.status-cancelled {
+    background-color: var(--status-cancelled-bg);
+    color: var(--status-cancelled-text);
+}
+
+/* ------------------------------- */
+/* Sections de Réservation         */
+/* ------------------------------- */
+
+.reservations-section {
+    margin-bottom: 40px;
+}
+
+.reservations-section h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+}
+
+.reservations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.reservation-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-border-radius);
+    padding: 24px;
+    box-shadow: var(--shadow-light);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.card-header h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding-right: 16px;
+}
+
+/* Corrigé : .room_number au lieu de .room-type */
+.room_number {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.date {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.date .material-icons {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+/* Section "Past" */
+.reservations-list {
+    background-color: var(--color-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-light);
+    overflow: hidden;
+}
+
+.reservation-item {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.reservation-item:last-child {
+    border-bottom: none;
+}
+
+.reservation-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--border-radius);
+    margin-right: 16px;
+    object-fit: cover;
+}
+
+.item-details {
+    flex: 1;
+    margin-right: 24px;
+}
+
+.item-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.item-details p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.view-details-link {
+    margin-left: auto;
+    text-decoration: none;
+    color: var(--color-link-yellow);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    padding-left: 24px;
+}
+
+.view-details-link:hover {
+    text-decoration: underline;
+}
+
+/* ------------------------------- */
+/* Styles Mobile (Hamburger, etc.) */
+/* ------------------------------- */
+
+.mobile-menu-toggle,
+.mobile-close-btn {
+    display: none; /* Cachés par défaut sur desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-dark);
+    padding: 0;
+}
+
+.mobile-menu-toggle .material-icons,
+.mobile-close-btn .material-icons {
+    font-size: 30px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* barre recherche */
+.search-section {
+    margin-bottom: 24px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-white);
+    border: 1px solid var(--border-color);
+    /* Utiliser 50px pour un effet "pilule" très arrondi */
+    border-radius: 50px; 
+    padding: 0 20px;
+    box-shadow: var(--shadow-light);
+    max-width: 500px; /* Optionnel: limite la largeur sur grand écran */
+}
+
+.search-bar .material-icons {
+    color: var(--text-light);
+    margin-right: 12px;
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px 0;
+    font-size: 1rem;
+    font-family: var(--font-family);
+    background: transparent;
+    color: var(--text-dark);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+
+/* Styles pour le bouton PDF */ 
+
+.btn-print-receipt {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light); /* Couleur grise par défaut */
+    padding: 8px;
+    border-radius: 50%; /* Bouton circulaire */
+    transition: all 0.3s ease;
+    margin-left: 12px; /* Espace par rapport au badge de statut */
+}
+
+.btn-print-receipt:hover {
+    background-color: var(--color-active-nav-bg); /* Fond léger au survol */
+    color: var(--color-dark-blue); /* Couleur foncée au survol */
+}
+
+.btn-print-receipt .material-icons {
+    font-size: 22px;
+    vertical-align: middle; /* Aligne bien l'icône */
+}
+
+/* Tablette large & PC portable */
+@media (max-width: 1200px) {
+    .reservations-grid {
+        grid-template-columns: 1fr; /* Une seule colonne */
+    }
+}
+
+/* Tablette & Mobile - Le point de bascule principal */
+@media (max-width: 992px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        /* Transforme le sidebar en menu mobile */
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 280px; /* Largeur du menu ouvert */
+        transform: translateX(-100%);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        
+        /* Reset des styles desktop */
+        flex-basis: auto; 
+        border-right: none;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .mobile-menu-toggle {
+        display: block; /* Affiche le hamburger */
+        margin-right: 16px;
+    }
+
+    .mobile-close-btn {
+        display: block; /* Affiche le bouton 'X' */
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        color: var(--text-light);
+    }
+
+    .content-header {
+        align-items: center; /* Aligne le hamburger et le titre */
+    }
+
+    .main-content {
+        padding: 24px; /* Padding réduit sur mobile */
+    }
+
+    /* Ajuste le layout du menu mobile ouvert */
+    .user-profile {
+        margin-top: 40px; /* Espace pour le bouton 'X' */
+    }
+
+    .logout-btn {
+        /* Place le bouton en bas du menu */
+        margin: 0 32px 32px 32px;
+    }
+}
+
+/* Ajustements pour les listes "Past" sur mobile */
+@media (max-width: 768px) {
+    .reservation-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .item-details {
+        flex-basis: 100%;
+        order: 3;
+        margin-right: 0;
+    }
+    
+    .reservation-item .status-badge {
+        order: 2;
+        margin-left: auto;
+    }
+    
+    .reservation-item .view-details-link {
+        order: 4;
+        flex-basis: 100%;
+        text-align: right;
+        padding-left: 0;
+        margin-left: 0;
+        margin-top: 8px;
+    }
+    
+    .reservation-item img {
+        order: 1;
+    }
+
+    .header-title h1 {
+        font-size: 1.5rem; /* Titre plus petit */
+    }
+}
+
+/* Petits mobiles */
+@media (max-width: 576px) {
+    .content-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .content-header .btn-primary {
+        width: 100%; /* Bouton pleine largeur */
+    }
+
+    /* Centre le hamburger par rapport au titre */
+    .content-header .mobile-menu-toggle {
+        position: absolute;
+        top: 24px; /* Aligné avec le padding du main-content */
+        left: 24px;
+    }
+    
+    .content-header .header-title {
+        /* Laisse de la place pour le hamburger */
+        padding-left: 40px; 
+    }
+}
+
+
+
